@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillSwap - Profile</title>
+  <link rel="stylesheet" href="profile.css"> </head>
+<body class="dark-theme"> <aside class="sidebar">
+    <h2 class="logo">Skill<span>Swap</span></h2>
+    <ul>
+      <li><a href="dashboard.html">🏠 Dashboard</a></li>
+      <li><a href="skills.html">💻 Skills</a></li>
+      <li><a href="matches.html">🤝 Matches</a></li>
+      <li><a href="profile.html" class="active">👤 Profile</a></li>
+      <li><a href="index.html">🚪 Logout</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-btn">🌙</button>
+  </aside>
+
+  <main class="profile-container">
+    <div class="profile-header">
+      <img src="assets/DSC_0350.jpg" alt="Profile Picture">
+      <div>
+        <h2>Vatsal Narayan Sevak Pandey</h2>
+        <p>B.Tech Student | Passionate Learner & Flutter Developer</p>
+      </div>
+    </div>
+
+    <div class="skill-section">
+      <h3>⭐ Skills You Can Teach</h3>
+      <div class="skill-list">
+        <div class="skill-item">
+          <span>HTML & CSS</span>
+          <button class="btn edit-btn">Edit</button>
+        </div>
+        <div class="skill-item">
+          <span>Flutter Basics</span>
+          <button class="btn edit-btn">Edit</button>
+        </div>
+      </div>
+      <button class="btn add-skill-btn">+ Add Skill</button>
+    </div>
+
+    <div class="skill-section">
+      <h3>📚 Skills You’re Learning</h3>
+      <div class="skill-list">
+        <div class="skill-item">
+          <span>React.js</span>
+          <button class="btn edit-btn">Edit</button>
+        </div>
+        <div class="skill-item">
+          <span>Video Editing</span>
+          <button class="btn edit-btn">Edit</button>
+        </div>
+        <div class="skill-item">
+          <span>Graphic Design</span>
+          <button class="btn edit-btn">Edit</button>
+        </div>
+      </div>
+      <button class="btn add-skill-btn">+ Add Skill</button>
+    </div>
+  </main>
+  
+  <div id="modal-overlay" class="hidden">
+    <div id="custom-modal">
+      <h2 id="modal-title">Add a New Skill</h2>
+      <input type="text" id="modal-input" placeholder="e.g., Python, Figma...">
+      <div class="modal-actions">
+        <button id="modal-save" class="btn">Save</button>
+        <button id="modal-cancel" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    // --- Theme Toggle Logic ---
+const themeToggle = document.getElementById("theme-toggle");
+const body = document.body;
+
+function applyTheme(theme) {
+    if (theme === "light") {
+        body.classList.remove("dark-theme");
+        themeToggle.textContent = "🌙";
+    } else {
+        body.classList.add("dark-theme");
+        themeToggle.textContent = "🌞";
+    }
+}
+const savedTheme = localStorage.getItem("theme") || "dark";
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", () => {
+    const newTheme = body.classList.contains("dark-theme") ? "light" : "dark";
+    localStorage.setItem("theme", newTheme);
+    applyTheme(newTheme);
+});
+
+
+// --- Custom Modal Logic ---
+const modalOverlay = document.getElementById('modal-overlay');
+const modalTitle = document.getElementById('modal-title');
+const modalInput = document.getElementById('modal-input');
+const modalSaveBtn = document.getElementById('modal-save');
+const modalCancelBtn = document.getElementById('modal-cancel');
+
+function showCustomPrompt(title, defaultValue = '') {
+    return new Promise((resolve, reject) => {
+        modalTitle.textContent = title;
+        modalInput.value = defaultValue;
+        modalOverlay.classList.remove('hidden');
+        modalInput.focus();
+
+        const newSaveBtn = modalSaveBtn.cloneNode(true);
+        modalSaveBtn.parentNode.replaceChild(newSaveBtn, modalSaveBtn);
+        const newCancelBtn = modalCancelBtn.cloneNode(true);
+        modalCancelBtn.parentNode.replaceChild(newCancelBtn, modalCancelBtn);
+
+        const handleSave = () => {
+            modalOverlay.classList.add('hidden');
+            resolve(modalInput.value);
+        };
+        const handleCancel = () => {
+            modalOverlay.classList.add('hidden');
+            reject();
+        };
+
+        newSaveBtn.addEventListener('click', handleSave);
+        newCancelBtn.addEventListener('click', handleCancel);
+        modalOverlay.addEventListener('click', (event) => {
+            if (event.target === modalOverlay) handleCancel();
+        });
+    });
+}
+
+
+// --- Main Page & Data Persistence Logic ---
+const mainContainer = document.querySelector(".profile-container");
+
+// NEW FUNCTION: Saves all current skills to localStorage
+function saveSkills() {
+    const skillsToSave = [];
+    // Get skills from "teach" list
+    document.querySelectorAll('#teach-list .skill-item span').forEach(span => {
+        skillsToSave.push({ type: 'teach', text: span.textContent });
+    });
+    // Get skills from "learn" list
+    document.querySelectorAll('#learn-list .skill-item span').forEach(span => {
+        skillsToSave.push({ type: 'learn', text: span.textContent });
+    });
+    // Save the array as a JSON string
+    localStorage.setItem('userSkills', JSON.stringify(skillsToSave));
+}
+
+// NEW FUNCTION: Loads skills from localStorage when the page starts
+function loadSkills() {
+    const savedSkills = JSON.parse(localStorage.getItem('userSkills'));
+    if (savedSkills && savedSkills.length > 0) {
+        // Clear any hardcoded HTML skills first to avoid duplicates
+        document.getElementById('teach-list').innerHTML = '';
+        document.getElementById('learn-list').innerHTML = '';
+
+        savedSkills.forEach(skill => {
+            const targetList = document.getElementById(`${skill.type}-list`);
+            addSkillToList(targetList, skill.text);
+        });
+    }
+}
+
+mainContainer.addEventListener('click', async (event) => {
+    const target = event.target;
+    try {
+        if (target.classList.contains('add-skill-btn')) {
+            const skillName = await showCustomPrompt("Add a New Skill");
+            if (skillName && skillName.trim() !== '') {
+                const skillList = target.previousElementSibling;
+                addSkillToList(skillList, skillName.trim());
+                saveSkills(); // MODIFIED: Save after adding
+            }
+        }
+
+        if (target.classList.contains('edit-btn')) {
+            const skillItem = target.parentElement;
+            const skillSpan = skillItem.querySelector('span');
+            const currentSkillName = skillSpan.textContent;
+            const newSkillName = await showCustomPrompt("Edit Your Skill", currentSkillName);
+            if (newSkillName.trim() === '') {
+                skillItem.remove();
+            } else {
+                skillSpan.textContent = newSkillName.trim();
+            }
+            saveSkills(); // MODIFIED: Save after editing or deleting
+        }
+    } catch (error) {
+        console.log("Modal was cancelled.");
+    }
+});
+
+function addSkillToList(listElement, name) {
+    const skillItem = document.createElement('div');
+    skillItem.className = 'skill-item';
+    skillItem.innerHTML = `
+        <span>${name}</span>
+        <button class="btn edit-btn">Edit</button>
+    `;
+    listElement.appendChild(skillItem);
+}
+
+// MODIFIED: Load saved skills as soon as the page content is ready
+document.addEventListener('DOMContentLoaded', loadSkills);
+  </script>
+</body>
+</html>

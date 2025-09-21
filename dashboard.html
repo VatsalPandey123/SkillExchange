@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SkillSwap</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2 class="logo">Skill<span>Swap</span></h2>
+    <ul class="menu">
+      <li class="active"><a href="dashboard.html">🏠 Dashboard</a></li>
+      <li><a href="skills.html">💻 Skills</a></li>
+      <li><a href="matches.html">🤝 Matches</a></li>
+      <li><a href="profile.html">👤 Profile</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h1>Welcome to SkillSwap Dashboard</h1>
+    <p>Here you can see your activity overview, stats, and updates.</p>
+
+    <!-- Stats Cards -->
+    <div class="cards">
+      <div class="card">
+        <h3>Skills Added</h3>
+        <p>12</p>
+      </div>
+      <div class="card">
+        <h3>Matches Found</h3>
+        <p>8</p>
+      </div>
+      <div class="card">
+        <h3>Profile Views</h3>
+        <p>245</p>
+      </div>
+      <div class="card">
+        <h3>Messages</h3>
+        <p>34</p>
+      </div>
+    </div>
+
+    <!-- Recent Activity & Chart -->
+    <div class="cards" style="margin-top: 30px;">
+      <div class="card">
+        <h3>Recent Activity</h3>
+        <ul>
+          <li>Added new skill: JavaScript</li>
+          <li>Matched with user: Alice</li>
+          <li>Received message from Bob</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Upcoming Sessions</h3>
+        <ul>
+          <li>React Workshop - Sep 20</li>
+          <li>Python Meetup - Sep 22</li>
+          <li>UI/UX Design Session - Sep 25</li>
+        </ul>
+      </div>
+
+      <div class="card" style="grid-column: span 2;">
+        <h3>Skills Added Over Time</h3>
+        <canvas id="skillsChart" height="150"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

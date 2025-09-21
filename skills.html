@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills | SkillSwap</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <h1 class="logo">Skill<span>Swap</span></h1>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="skills.html" class="active">Skills</a></li>
+        <li><a href="matches.html">Matches</a></li>
+        <li><a href="profile.html">Profile</a></li>
+      </ul>
+    </nav>
+    
+  </header>
+
+  <!-- Skills Section -->
+  <section class="page-hero">
+    <h2>Discover & Add Skills</h2>
+    <p>Choose what you can teach and what you want to learn 🚀</p>
+  </section>
+
+  <section class="skills-grid">
+    <div class="skill-card">💻 Coding</div>
+    <div class="skill-card">🎬 Video Editing</div>
+    <div class="skill-card">🎨 Graphic Design</div>
+    <div class="skill-card">📝 Content Writing</div>
+    <div class="skill-card">🎸 Music</div>
+    <div class="skill-card">🌐 Languages</div>
+    <div class="skill-card">📸 Photography</div>
+    <div class="skill-card">📊 Data Analysis</div>
+  </section>
+
+  <!-- Add Skill -->
+  <section class="add-skill">
+    <h3>Add Your Skill</h3>
+    <input type="text" id="skillInput" placeholder="Enter a new skill">
+    <button onclick="addSkill()">➕ Add</button>
+  </section>
+
+  <footer>
+    <p>© 2025 SkillSwap | </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
