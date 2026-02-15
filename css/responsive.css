@@ -1,0 +1,202 @@
+/* ============================================
+   RESPONSIVE DESIGN - MEDIA QUERIES
+   ============================================ */
+
+/* Small devices (landscape phones, 576px and up) */
+@media (max-width: 768px) {
+  :root {
+    --spacing-3xl: 50px;
+  }
+
+  /* Navbar */
+  .navbar {
+    padding: var(--spacing-md) var(--spacing-lg);
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+  }
+
+  .navbar ul {
+    width: 100%;
+    justify-content: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+  }
+
+  /* Hero Section */
+  .hero {
+    flex-direction: column;
+    padding: var(--spacing-xl);
+    text-align: center;
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .hero-text h2 {
+    font-size: 2rem;
+  }
+
+  .hero-img {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .box {
+    width: 250px;
+    height: 250px;
+  }
+
+  /* Cards */
+  .card-container {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  /* Skills Grid */
+  .skills-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    padding: var(--spacing-lg);
+  }
+
+  /* Matches Grid */
+  .matches-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Auth Card */
+  .auth-card {
+    width: 90%;
+    max-width: 350px;
+    padding: var(--spacing-xl);
+  }
+
+  /* Profile */
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  section {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+}
+
+/* Extra small devices (phones, less than 576px) */
+@media (max-width: 576px) {
+  :root {
+    --font-size-3xl: 28px;
+    --font-size-2xl: 24px;
+    --font-size-xl: 20px;
+    --spacing-lg: 15px;
+    --spacing-xl: 20px;
+    --spacing-3xl: 30px;
+  }
+
+  /* Navbar */
+  .navbar {
+    padding: var(--spacing-md);
+  }
+
+  .logo {
+    font-size: var(--font-size-lg);
+  }
+
+  .navbar ul {
+    gap: var(--spacing-sm);
+  }
+
+  .navbar ul li a {
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+
+  /* Hero */
+  .hero-text h2 {
+    font-size: 1.5rem;
+  }
+
+  .hero-text p {
+    font-size: var(--font-size-base);
+  }
+
+  .box {
+    width: 200px;
+    height: 200px;
+  }
+
+  /* Forms */
+  .add-skill input {
+    width: 100%;
+  }
+
+  .add-skill button {
+    margin-left: 0;
+    margin-top: var(--spacing-md);
+    width: 100%;
+  }
+
+  .add-skill-form {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .add-skill-form input {
+    width: 100%;
+  }
+
+  .add-skill-form button {
+    width: 100%;
+  }
+
+  /* Auth Card */
+  .auth-card {
+    width: 90%;
+    padding: var(--spacing-lg);
+  }
+
+  .auth-section {
+    min-height: auto;
+    padding: var(--spacing-md);
+  }
+
+  section {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  /* Profile */
+  .profile-container {
+    margin: var(--spacing-md) var(--spacing-sm);
+    padding: var(--spacing-lg);
+  }
+
+  .profile-header img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .profile-header h2 {
+    font-size: 1.3rem;
+  }
+
+  /* Message Box */
+  .message-box {
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+    bottom: var(--spacing-md);
+  }
+}
+
+/* Large devices (desktops, 1200px and up) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1200px;
+  }
+
+  .hero {
+    padding: var(--spacing-2xl) var(--spacing-3xl);
+  }
+
+  section {
+    padding: var(--spacing-2xl) var(--spacing-3xl);
+  }
+}

@@ -1,0 +1,27 @@
+/* ============================================
+   SKILLSWAP - MAIN STYLESHEET
+   Import all CSS files in correct order
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* 1. Variables & Themes */
+@import './variables.css';
+
+/* 2. Base Styles */
+@import './base.css';
+
+/* 3. Animations */
+@import './animations.css';
+
+/* 4. Reusable Components */
+@import './components.css';
+
+/* 5. Layout Components */
+@import './layout.css';
+
+/* 6. Page-Specific Sections */
+@import './sections.css';
+
+/* 7. Responsive Design */
+@import './responsive.css';

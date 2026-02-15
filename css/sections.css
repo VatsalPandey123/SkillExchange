@@ -1,0 +1,218 @@
+/* ============================================
+   PAGE-SPECIFIC SECTIONS
+   ============================================ */
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+}
+
+.skill-card {
+  background: var(--card-bg);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+/* Add Skill Form */
+.add-skill {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.add-skill input {
+  padding: var(--spacing-md);
+  width: 250px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.add-skill button {
+  padding: var(--spacing-md) var(--spacing-lg);
+  margin-left: var(--spacing-md);
+  background: var(--primary);
+  border: none;
+  border-radius: var(--radius-lg);
+  color: #fff;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.add-skill button:hover {
+  background: var(--secondary);
+  transform: translateY(-2px);
+}
+
+.add-skill-form {
+  margin-top: var(--spacing-xl);
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: var(--spacing-md);
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.add-skill-form input {
+  padding: var(--spacing-md);
+  width: 200px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.add-skill-form button {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--primary);
+  border: none;
+  border-radius: var(--radius-lg);
+  color: #fff;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.add-skill-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.add-skill-h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-xl);
+  color: var(--primary);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Matches Grid */
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+}
+
+.match-card {
+  animation: fadeUp 1s ease-in-out;
+}
+
+.match-card button {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  color: var(--primary);
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.match-card button:hover {
+  background: #333;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Profile */
+.profile-container {
+  max-width: 1000px;
+  margin: var(--spacing-xl) auto;
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  background: #fff;
+  color: #333;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: var(--transition);
+}
+
+.dark-theme .profile-container {
+  background: linear-gradient(145deg, #1f1f1f, #2a2a2a);
+  color: #f5f5f5;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+/* Profile Header */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.profile-header img {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-full);
+  border: 4px solid var(--primary);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  object-fit: cover;
+}
+
+.profile-header h2 {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.profile-header p {
+  opacity: 0.8;
+}
+
+/* Skill Section */
+.skill-section {
+  margin-top: var(--spacing-xl);
+}
+
+.skill-section h3 {
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.skill-item {
+  background: #f1f1f1;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+}
+
+.skill-item:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.dark-theme .skill-item {
+  background: #333;
+  color: #f5f5f5;
+}
+
+/* Auth Section */
+.auth-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+  animation: fadeIn 1s ease-in;
+  padding: var(--spacing-xl);
+}
